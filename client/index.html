@@ -1,0 +1,487 @@
+<!--  client/index.html  -->
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Private-Share</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@600;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg:      #040d12;
+            --surface: #071520;
+            --panel:   #0a1d2b;
+            --border:  #122330;
+            --border2: #1a3448;
+            --accent:  #00e5ff;
+            --accent2: #00ff88;
+            --warn:    #ffb300;
+            --danger:  #ff3d5a;
+            --text:    #b0d4e8;
+            --muted:   #3a6070;
+            --mono:    'Share Tech Mono', monospace;
+            --head:    'Orbitron', sans-serif;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: var(--mono);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 16px 16px 40px;
+            background-image:
+                radial-gradient(ellipse 70% 40% at 50% 0%, rgba(0,229,255,0.06) 0%, transparent 60%),
+                linear-gradient(rgba(0,229,255,0.022) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,229,255,0.022) 1px, transparent 1px);
+            background-size: 100% 100%, 44px 44px, 44px 44px;
+        }
+
+        /* CRT scanlines */
+        body::after {
+            content: '';
+            position: fixed; inset: 0;
+            background: repeating-linear-gradient(0deg, rgba(0,0,0,0.055) 0px, rgba(0,0,0,0.055) 1px, transparent 1px, transparent 4px);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .container {
+            width: 100%;
+            margin: 0;
+            background: transparent;
+            padding: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        /* ── HEADER ── */
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border2);
+            position: relative;
+        }
+        .app-header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; left: 0;
+            width: 170px; height: 1px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            box-shadow: 0 0 8px var(--accent);
+        }
+        .logo-box {
+            width: 40px; height: 40px;
+            border: 1.5px solid var(--accent);
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+            color: var(--accent);
+            flex-shrink: 0;
+            box-shadow: 0 0 14px rgba(0,229,255,0.2), inset 0 0 10px rgba(0,229,255,0.05);
+            animation: logopulse 3s ease-in-out infinite;
+        }
+        @keyframes logopulse {
+            0%,100% { box-shadow: 0 0 14px rgba(0,229,255,0.18), inset 0 0 10px rgba(0,229,255,0.05); }
+            50%      { box-shadow: 0 0 28px rgba(0,229,255,0.42), inset 0 0 16px rgba(0,229,255,0.1); }
+        }
+        .app-title {
+            font-family: var(--head);
+            font-size: 1.15em;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: var(--accent);
+            text-shadow: 0 0 18px rgba(0,229,255,0.4);
+            text-transform: uppercase;
+        }
+        .app-badge {
+            margin-left: auto;
+            font-size: 0.68em;
+            color: var(--muted);
+            letter-spacing: 2px;
+            border: 1px solid var(--border2);
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+
+        /* ── PANELS ── */
+        .box {
+            background: var(--panel);
+            border: 1px solid var(--border2);
+            border-radius: 10px;
+            margin: 0 0 14px;
+            padding: 0;
+            overflow: visible;
+            position: relative;
+            box-shadow: none;
+        }
+        .box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 24px; right: 24px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.25;
+            border-radius: 1px;
+        }
+
+        /* Section headings */
+        h2 {
+            font-family: var(--head) !important;
+            font-size: 1.15em !important;
+            font-weight: 900 !important;
+            letter-spacing: 4px !important;
+            color: var(--accent) !important;
+            text-shadow: 0 0 18px rgba(0,229,255,0.4) !important;
+            text-transform: uppercase;
+            margin-top: 0 !important;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h4 {
+            font-family: var(--head);
+            font-size: 0.63em;
+            letter-spacing: 3px;
+            color: var(--muted);
+            text-transform: uppercase;
+            padding: 11px 18px;
+            margin: 0;
+            border-bottom: 1px solid var(--border);
+            background: rgba(0,229,255,0.02);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        h4::before {
+            content: '';
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 5px var(--accent);
+            flex-shrink: 0;
+            display: inline-block;
+        }
+
+        .box-body { padding: 16px 18px; }
+
+        /* ── FORM CONTROLS ── */
+        select,
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 13px;
+            background: var(--surface);
+            border: 1px solid var(--border2);
+            border-radius: 6px;
+            color: var(--text);
+            font-family: var(--mono);
+            font-size: 0.87em;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            margin-bottom: 10px;
+            appearance: none;
+        }
+        select:focus, input[type="text"]:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 2px rgba(0,229,255,0.1);
+        }
+        select option { background: var(--surface); color: var(--text); }
+
+        /* ── BUTTONS ── */
+        button {
+            padding: 10px 18px;
+            cursor: pointer;
+            font-family: var(--head);
+            font-size: 0.65em;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 700;
+            border: none;
+            border-radius: 6px;
+            transition: all 0.2s;
+            background: linear-gradient(135deg, #00b8d4, #007aaa);
+            color: #000;
+            box-shadow: 0 0 12px rgba(0,229,255,0.18);
+        }
+        button:hover:not(:disabled) {
+            box-shadow: 0 0 22px rgba(0,229,255,0.38);
+            transform: translateY(-1px);
+        }
+        button:disabled {
+            background: var(--border2) !important;
+            color: var(--muted) !important;
+            cursor: not-allowed;
+            box-shadow: none !important;
+            transform: none !important;
+        }
+        /* Pause button keeps its own inline style bg override from renderer */
+        #pauseBtn { background: linear-gradient(135deg, #ffb300, #e67e00); color: #000; }
+
+        /* ── DISCOVERY ── */
+        #discoverySection {
+            margin-top: 0;
+            padding: 10px 12px;
+            background: rgba(0,229,255,0.04);
+            border-radius: 6px;
+            border-left: 3px solid var(--accent);
+            border-top: 1px solid rgba(0,229,255,0.1);
+            border-right: 1px solid rgba(0,229,255,0.1);
+            border-bottom: 1px solid rgba(0,229,255,0.1);
+            margin-bottom: 10px;
+        }
+        #discoverySection p {
+            font-size: 0.75em !important;
+            font-weight: normal !important;
+            color: var(--accent) !important;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 8px !important;
+        }
+
+        /* ── STATUS ── */
+        .status-text {
+            margin-top: 12px;
+            font-weight: normal;
+            color: var(--muted);
+            font-size: 0.83em;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .status-text::before { content: '▸'; color: var(--muted); font-size: 0.8em; }
+        #status { transition: color 0.3s; }
+
+        /* ── CHAT ── */
+        #chatBox {
+            height: 180px;
+            border: 1px solid var(--border2);
+            overflow-y: auto;
+            padding: 12px;
+            background: var(--surface);
+            margin-bottom: 10px;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--border2) transparent;
+        }
+        #chatBox::-webkit-scrollbar { width: 4px; }
+        #chatBox::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+        .chat-msg {
+            font-size: 0.88em;
+            line-height: 1.5;
+            word-wrap: break-word;
+            padding: 5px 10px;
+            border-radius: 4px;
+            animation: msgin 0.15s ease;
+        }
+        @keyframes msgin {
+            from { opacity: 0; transform: translateY(4px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── DROP ZONE ── */
+        #dropZone {
+            border: 2px dashed var(--border2);
+            padding: 38px 20px;
+            text-align: center;
+            color: var(--accent);
+            border-radius: 10px;
+            cursor: pointer;
+            background: var(--surface);
+            transition: all 0.25s;
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+        #dropZone::after {
+            content: '';
+            position: absolute; inset: 0;
+            background: radial-gradient(ellipse at center, rgba(0,229,255,0.06) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+        }
+        #dropZone:hover {
+            background: rgba(0,229,255,0.03);
+            border-color: var(--accent);
+        }
+        #dropZone:hover::after { opacity: 1; }
+        #dropZone p:first-child {
+            font-family: var(--head);
+            font-size: 0.85em !important;
+            font-weight: 700 !important;
+            letter-spacing: 2px;
+            color: var(--accent) !important;
+            margin: 0 !important;
+        }
+        #dropZone p:last-child {
+            font-size: 0.78em !important;
+            color: var(--muted) !important;
+            margin: 6px 0 0 !important;
+        }
+
+        /* ── FILE LIST ── */
+        #fileList {
+            margin-top: 0;
+            padding: 10px 13px;
+            background: rgba(255,179,0,0.06);
+            border: 1px solid rgba(255,179,0,0.18);
+            border-radius: 6px;
+            font-size: 0.82em;
+            color: var(--warn);
+            margin-bottom: 15px;
+        }
+
+        /* ── PROGRESS ── */
+        .progress-container {
+            width: 100%;
+            background: var(--border);
+            height: 6px;
+            border-radius: 3px;
+            margin-top: 10px;
+            overflow: hidden;
+        }
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00b8d4, #00e5ff, #00ff88);
+            background-size: 200% 100%;
+            width: 0%;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+            animation: barshine 2s linear infinite;
+        }
+        @keyframes barshine {
+            0%   { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+        #transferStatus { color: var(--text) !important; }
+
+        #speedStatus {
+            margin-top: 8px !important;
+            font-size: 0.82em !important;
+            color: var(--accent2) !important;
+            font-weight: normal !important;
+            letter-spacing: 0.5px;
+        }
+
+        /* ── TWO-COLUMN LAYOUT ── */
+        .layout { display: flex; gap: 14px; align-items: flex-start; }
+        .col-left  { width: 30%; flex-shrink: 0; }
+        .col-right { flex: 1; min-width: 0; }
+
+        /* Taller chat since right column has more room */
+        #chatBox { height: 240px; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="app-header">
+        <div class="logo-box">⬡</div>
+        <span class="app-title">Private-Share</span>
+        <span class="app-badge">P2P // ENCRYPTED</span>
+    </div>
+
+    <!-- TWO COLUMN LAYOUT -->
+    <div class="layout">
+
+    <!-- LEFT: CONNECTION -->
+    <div class="col-left">
+    <div class="box">
+        <h4>01 &nbsp;Connection Mode</h4>
+        <div class="box-body">
+            <select id="connectionMode">
+                <option value="local" selected>🏠 Local WiFi (Offline Mode)</option>
+                <option value="global">🌍 Global Internet (Render Server)</option>
+            </select>
+
+            <div id="discoverySection">
+                <p style="margin: 0 0 8px 0; font-size: 0.85em; font-weight: bold; color: #2c5282;">Nearby Peers Found:</p>
+                <select id="peerDiscoveryList" style="margin-bottom: 0;">
+                    <option value="">Searching for peers...</option>
+                </select>
+            </div>
+
+            <input type="text" id="ipInput" placeholder="Manually enter IP (e.g. 192.168.1.5)">
+
+            <h4 style="margin: 14px -18px 12px; border-radius: 0; position:relative;">02 &nbsp;Join a Room</h4>
+
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <input type="text" id="roomInput" placeholder="Room Name (e.g. 'dev')" style="margin-bottom: 0;">
+                <button id="joinBtn" style="width:100%;">▶ &nbsp;Join</button>
+            </div>
+
+            <p class="status-text">Status: <span id="status" style="color: #ed8936;">Detecting IP...</span></p>
+        </div>
+    </div>
+    </div><!-- /col-left -->
+
+    <!-- RIGHT: CHAT + FILE -->
+    <div class="col-right">
+    <div class="box">
+        <h4>03 &nbsp;Secure Chat</h4>
+        <div class="box-body">
+            <div id="chatBox">
+                <div style="color: #3a6070; text-align: center; margin: auto; font-size: 0.85em; letter-spacing: 1px;">// connect to a peer to start chatting</div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <input type="text" id="chatInput" placeholder="Type a message..." style="flex: 1; margin-bottom: 0;">
+                <button id="sendMsgBtn">Send</button>
+            </div>
+        </div>
+
+        <h4 style="margin-top: 0;">04 &nbsp;File Transfer</h4>
+        <div class="box-body">
+            <input type="file" id="fileInput" style="display: none;" multiple>
+
+            <div id="dropZone">
+                <p style="margin: 0; font-size: 1.1em; font-weight: bold;">Drag &amp; Drop Files Here</p>
+                <p style="margin: 5px 0 0; font-size: 0.85em; color: #718096;">or click to browse your computer</p>
+            </div>
+
+            <div id="fileList" style="display: none;"></div>
+
+            <div style="display: flex; gap: 10px;">
+                <button id="sendFileBtn" disabled style="flex: 2;">🚀 Send All Files</button>
+                <button id="pauseBtn" style="flex: 1; background-color: #ecc94b; color: #744210; display: none;">Pause</button>
+            </div>
+
+            <div id="transferStatus" class="status-text" style="font-size: 0.9em; color: #4a5568;">Waiting for connection...</div>
+            <div class="progress-container">
+                <div id="progressBar" class="progress-bar"></div>
+            </div>
+            <div id="speedStatus" style="margin-top: 8px; font-size: 0.85em; color: #718096; font-weight: 600;"></div>
+        </div>
+    </div>
+
+    </div><!-- /col-right -->
+    </div><!-- /layout -->
+
+</div>
+<script>
+    const _mode = document.getElementById('connectionMode');
+    const _disc = document.getElementById('discoverySection');
+    const _ip   = document.getElementById('ipInput');
+
+    function toggleLocalFields() {
+        const isLocal = _mode.value === 'local';
+        _disc.style.display = isLocal ? '' : 'none';
+        _ip.style.display   = isLocal ? '' : 'none';
+    }
+
+    _mode.addEventListener('change', toggleLocalFields);
+    toggleLocalFields(); // run once on load
+</script>
+<script src="./renderer.js"></script>
+</body>
+</html>

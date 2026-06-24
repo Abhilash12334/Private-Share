@@ -1,0 +1,35 @@
+{
+  "name": "p2p-file-sharer",
+  "version": "1.0.0",
+  "description": "A private P2P file sharing app",
+  "main": "client/main.js",
+  "scripts": {
+    "start": "electron client/main.js",
+    "build": "electron-builder"
+  },
+  "author": "Sai Abhilash",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "internal-ip": "^9.0.0",
+    "simple-peer": "^9.11.0",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.7.0"
+  },
+  "devDependencies": {
+    "electron": "^40.2.1",
+    "electron-builder": "^24.9.0"
+  },
+  "build": {
+    "appId": "com.p2p.sharer",
+    "productName": "P2P Sharer",
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "directories": {
+      "output": "dist"
+    }
+  }
+}
