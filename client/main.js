@@ -76,12 +76,6 @@ ipcMain.on('socket-get-id', (event) => {
 });
 
 ipcMain.handle('get-env-config', () => ({
-    stunUrl:       process.env.STUN_URL,
-    turnUrl1:      process.env.TURN_URL_1,
-    turnUrl2:      process.env.TURN_URL_2,
-    turnUrl3:      process.env.TURN_URL_3,
-    turnUrl4:      process.env.TURN_URL_4,
-    turnUsername:  process.env.TURN_USERNAME,
-    turnCredential:process.env.TURN_CREDENTIAL,
+    meteredApiUrl: process.env.METERED_API_URL,
     globalServer:  process.env.GLOBAL_SERVER_URL,
 }));

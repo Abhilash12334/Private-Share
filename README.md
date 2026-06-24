@@ -1,8 +1,6 @@
 # ⬡ Private-Share
 
-> **Peer-to-peer encrypted file transfer & chat — no cloud, no middleman.**
-
-Private-Share is a cross-platform desktop app built with Electron that lets two people transfer files and chat directly, either over a local Wi-Fi network or across the internet — fully encrypted via WebRTC.
+> **A cross-platform desktop app for secure peer-to-peer file transfer and real-time chat using Electron and WebRTC — no servers, no cloud, just direct encrypted connections.**
 
 ---
 
@@ -88,17 +86,11 @@ cp .env.example .env
 Open `.env` and replace the placeholder values:
 
 ```
-TURN_USERNAME=your_turn_username_here
-TURN_CREDENTIAL=your_turn_credential_here
-STUN_URL=stun:stun.relay.metered.ca:80
-TURN_URL_1=turn:global.relay.metered.ca:80
-TURN_URL_2=turn:global.relay.metered.ca:80?transport=tcp
-TURN_URL_3=turn:global.relay.metered.ca:443
-TURN_URL_4=turns:global.relay.metered.ca:443?transport=tcp
+METERED_API_URL=https://privateshare.metered.live/api/v1/turn/credentials?apiKey=your_api_key_here
 GLOBAL_SERVER_URL=https://your-signaling-server.onrender.com
 ```
 
-> Get free TURN credentials at [metered.ca](https://www.metered.ca/)
+> Get your API key at [metered.ca](https://www.metered.ca/)
 
 ### 4. Run the app
 
@@ -138,6 +130,7 @@ node index.js
 - All file and chat data is transmitted **directly between peers** over an encrypted WebRTC data channel
 - The signaling server only brokers the initial handshake — it **never sees your files or messages**
 - TURN servers are only used as a relay fallback when a direct connection isn't possible
+- All secrets are stored in `.env` and never committed to the repository
 
 ---
 
@@ -156,23 +149,8 @@ The global signaling server can be deployed to [Render](https://render.com) for 
 
 | Variable | Description |
 |---|---|
-| `TURN_USERNAME` | TURN server username from metered.ca |
-| `TURN_CREDENTIAL` | TURN server password from metered.ca |
-| `STUN_URL` | STUN server URL |
-| `TURN_URL_1` | TURN server URL (UDP) |
-| `TURN_URL_2` | TURN server URL (TCP) |
-| `TURN_URL_3` | TURN server URL (443) |
-| `TURN_URL_4` | TURN server URL (TLS) |
+| `METERED_API_URL` | Full Metered API URL with your API key for TURN credentials |
 | `GLOBAL_SERVER_URL` | Your deployed signaling server URL |
 
 ---
 
-## 🤝 Contributing
-
-Pull requests are welcome. For major changes, please open an issue first to discuss what you'd like to change.
-
----
-
-## 📜 License
-
-[MIT](LICENSE)

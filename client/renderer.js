@@ -17,21 +17,16 @@ let currentStream = null;
 let isPaused = false;
 let amISender = false;
 let mySocketId = null;
-let peerConfiguration = {};   // ← filled after env loads
-let GLOBAL_SERVER_URL = '';   // ← filled after env loads
+let peerConfiguration = {};
+let GLOBAL_SERVER_URL = '';
 
-// Load secrets from main process, then boot the app
-ipcRenderer.invoke('get-env-config').then(env => {
-    peerConfiguration = {
-        iceServers: [
-            { urls: env.stunUrl },
-            { urls: env.turnUrl1, username: env.turnUsername, credential: env.turnCredential },
-            { urls: env.turnUrl2, username: env.turnUsername, credential: env.turnCredential },
-            { urls: env.turnUrl3, username: env.turnUsername, credential: env.turnCredential },
-            { urls: env.turnUrl4, username: env.turnUsername, credential: env.turnCredential },
-        ]
-    };
+ipcRenderer.invoke('get-env-config').then(async (env) => {
     GLOBAL_SERVER_URL = env.globalServer;
+
+    const response = await fetch(env.meteredApiUrl);
+    const iceServers = await response.json();
+
+    peerConfiguration = { iceServers };
 });
 
 // UI Elements
